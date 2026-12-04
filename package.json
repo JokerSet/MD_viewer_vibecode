@@ -1,0 +1,19 @@
+{
+  "name": "md-viewer",
+  "version": "1.0.0",
+  "description": "Markdown file viewer with GitHub-style rendering (Electron)",
+  "main": "src/main.js",
+  "scripts": {
+    "start": "electron ."
+  },
+  "license": "MIT",
+  "devDependencies": {
+    "electron": "^33.0.0"
+  },
+  "dependencies": {
+    "github-markdown-css": "^5.6.1",
+    "highlight.js": "^11.9.0",
+    "marked": "^12.0.2",
+    "marked-highlight": "^2.2.4"
+  }
+}
