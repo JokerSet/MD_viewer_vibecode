@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta http-equiv="Content-Security-Policy"
+        content="default-src 'none'; style-src 'self' 'unsafe-inline'; script-src 'self'; img-src 'self' file: data: https:; font-src 'self' file:; connect-src 'self' file:;" />
+  <title>MD Viewer</title>
+  <link rel="stylesheet" href="../../node_modules/github-markdown-css/github-markdown-light.css" id="css-md-light" />
+  <link rel="stylesheet" href="../../node_modules/github-markdown-css/github-markdown-dark.css" id="css-md-dark" disabled />
+  <link rel="stylesheet" href="../../node_modules/highlight.js/styles/github.css" id="hljs-light" />
+  <link rel="stylesheet" href="../../node_modules/highlight.js/styles/github-dark.css" id="hljs-dark" disabled />
+  <link rel="stylesheet" href="app.css" />
+</head>
+<body class="theme-light">
+  <header id="toolbar">
+    <button id="btn-open" title="Открыть файл (Ctrl+O)">📂 Открыть</button>
+    <span id="file-label" title="">Файл не выбран</span>
+    <span class="spacer"></span>
+    <button id="btn-reload" title="Перечитать файл с диска">⟳ Обновить</button>
+    <button id="btn-folder" title="Показать в папке">📁</button>
+    <button id="btn-theme" title="Переключить тему">🌙</button>
+  </header>
+
+  <main id="content">
+    <div id="empty-state">
+      <h2>MD Viewer</h2>
+      <p>Откройте Markdown-файл, чтобы посмотреть его в стиле GitHub.</p>
+      <p><button id="btn-open-2">Открыть файл…</button></p>
+      <div id="recent-wrap" hidden>
+        <h3>Недавние файлы</h3>
+        <ul id="recent-list"></ul>
+      </div>
+    </div>
+    <article id="markdown-body" class="markdown-body" hidden></article>
+  </main>
+
+  <div id="toast" hidden></div>
+
+  <script src="../../node_modules/marked/marked.min.js"></script>
+  <script src="../../node_modules/marked-highlight/lib/index.umd.js"></script>
+  <!-- highlight.js ships CommonJS modules; load them with a tiny fetch-based CJS loader -->
+  <script src="cjs-loader.js"></script>
+  <script src="renderer.js"></script>
+</body>
+</html>
